@@ -1,0 +1,49 @@
+<Page x:Class="GuitarCoach.MainPage"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ mc:Ignorable="d" Background="{StaticResource PageBrush}" RequestedTheme="Dark">
+  <Grid>
+    <NavigationView x:Name="Navigation" IsSettingsVisible="False" PaneDisplayMode="Auto"
+      OpenPaneLength="210" CompactModeThresholdWidth="850" ExpandedModeThresholdWidth="1100"
+      IsBackButtonVisible="Visible" IsBackEnabled="False" BackRequested="NavigationBackRequested"
+      ItemInvoked="NavigationInvoked" Background="{StaticResource PageBrush}">
+      <NavigationView.PaneHeader>
+        <StackPanel Margin="16,22,10,30">
+          <TextBlock Text="FRETWISE" FontSize="26" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+          <TextBlock Text="Know it. Hear it. Play it." FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0"/>
+        </StackPanel>
+      </NavigationView.PaneHeader>
+      <NavigationView.MenuItems>
+        <NavigationViewItem Content="Home" Tag="Home" Icon="Home" AccessKey="H"/>
+        <NavigationViewItem Content="Learn" Tag="Learn" Icon="Library" AccessKey="L"/>
+        <NavigationViewItem Content="Theory lab" Tag="Theory lab" Icon="Edit" AccessKey="Y"/>
+        <NavigationViewItem Content="Quiz me" Tag="Quiz me" Icon="Play" AccessKey="Q"/>
+        <NavigationViewItem Content="Tuner" Tag="Tuner" Icon="Audio" AccessKey="T"/>
+        <NavigationViewItem Content="Progress" Tag="Progress" Icon="Favorite" AccessKey="P"/>
+      </NavigationView.MenuItems>
+      <NavigationView.PaneFooter>
+        <StackPanel Margin="20,18">
+          <TextBlock Text="LOCAL BY DESIGN" FontSize="11" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
+          <TextBlock Text="No account. No uploads." FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0"/>
+        </StackPanel>
+      </NavigationView.PaneFooter>
+      <Grid Margin="28,20,28,18" MaxWidth="1120" HorizontalAlignment="Stretch">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,14">
+          <TextBlock x:Name="PageTitle" Text="Home" FontSize="28" FontWeight="SemiBold" AutomationProperties.HeadingLevel="Level1"/>
+        </StackPanel>
+        <ScrollViewer x:Name="PageScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+          <StackPanel x:Name="PageContent" HorizontalAlignment="Stretch"/>
+        </ScrollViewer>
+        <Border Grid.Row="2" Background="#1A2D38" CornerRadius="8" Padding="12" Margin="0,16,0,0">
+          <StackPanel>
+            <TextBlock x:Name="StorageStatus" Visibility="Collapsed" TextWrapping="Wrap" FontSize="12" Foreground="#FFCF87" Margin="0,0,0,8" AutomationProperties.LiveSetting="Polite"/>
+            <TextBlock x:Name="MicStatus" Text="Microphone off. Explore theory without microphone access." TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedBrush}" AutomationProperties.LiveSetting="Polite"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </NavigationView>
+  </Grid>
+</Page>
